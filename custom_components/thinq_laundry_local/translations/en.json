@@ -1,0 +1,193 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LG washer and dryer, without LG's cloud",
+        "description": "The machines will connect straight to Home Assistant. This needs two ports: the one below, and the one after it.\n\nThen add your machines under **Configure**.",
+        "data": {
+          "port": "Port"
+        },
+        "data_description": {
+          "port": "Any two free ports in a row. Changing them later means adding the machines again."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Laundry",
+        "menu_options": {
+          "add": "Add a machine",
+          "move": "Take over from the LG ThinQ integration",
+          "back": "Undo a takeover"
+        }
+      },
+      "add": {
+        "title": "Add a machine",
+        "menu_options": {
+          "redirect": "It is on my Wi-Fi: redirect it in the router",
+          "wifi": "Set up its Wi-Fi again, at the machine"
+        }
+      },
+      "confirm": {
+        "title": "Take over from the LG ThinQ integration",
+        "description": "The {machine} is connected. Its new entities can now take the place of those of the LG ThinQ integration, with the same entity IDs, names and history.\n\n**Taken over**\n{take_over}\n\n**No local version, so they go away**\n{left}\n\n**Automations and scripts that go on unchanged**\n{follow}\n\n**Automations and scripts to look at yourself**\n{look_at}\n\nThe machine in the LG ThinQ integration is disabled, not deleted. You can undo this under Configure."
+      },
+      "move": {
+        "title": "Take over from the LG ThinQ integration",
+        "data": {
+          "machine": "Machine"
+        }
+      },
+      "back": {
+        "title": "Undo a takeover",
+        "description": "The entities of the LG ThinQ integration get their IDs back. For them to work, the machine also has to go back to LG: remove the redirection in the router and restart the machine, or set it up again in the LG app.",
+        "data": {
+          "machine": "Machine"
+        }
+      },
+      "redirect": {
+        "title": "Redirect a machine",
+        "description": "Nothing is changed on the machine, and removing the rules gives it back to LG.\n\n1. In your router, always give the machine the same address.\n2. Add two port forwarding (DNAT) rules for traffic **from the machine's address** to anywhere:\n   - TCP port 443 to {address}, port {enroll_port}\n   - TCP port 8883 to {address}, port {port}\n3. Press **Submit**. New machines can then connect for {minutes} minutes.\n4. Unplug the machine for a minute, or switch its breaker off and on.\n\nKeep the rules for as long as you use this."
+      },
+      "wifi": {
+        "title": "Set up a machine's Wi-Fi",
+        "description": "In your router or DNS server, point two names to this Home Assistant ({address}), each with a record of type A:\n\n- one of your choice, such as laundry.lan. Keep it for good.\n- `{host}`, for the setup only. Remove it when the machine is connected.\n\nWhen you press **Submit**, port {port} opens for {minutes} minutes. Then put the machine in Wi-Fi setup mode and send it your Wi-Fi with the setup tool from this project.",
+        "data": {
+          "server": "Name"
+        },
+        "data_description": {
+          "server": "The name you chose. An IP address or a name ending in .local doesn't work with these machines."
+        }
+      }
+    },
+    "progress": {
+      "wait": "Waiting up to {minutes} minutes for the machine. Restart it now, or send it your Wi-Fi if you are setting that up."
+    },
+    "error": {
+      "setup_name_unknown": "Home Assistant can't find the setup name. Check the DNS record; a new one can take a few minutes",
+      "setup_name_elsewhere": "The setup name still leads to LG. Check the DNS record; it can take a few minutes until Home Assistant sees it",
+      "setup_port_taken": "Port 443 is in use on this Home Assistant. Stop the app that uses it while you set up the machine",
+      "no_status": "The machine hasn't reported anything yet. Switch it on and try again",
+      "name_unsuitable": "Use a name with a dot in it, not an IP address and not one ending in .local",
+      "name_unknown": "Home Assistant can't find this name. Check the DNS record; a new one can take a few minutes",
+      "name_elsewhere": "This name leads somewhere else. Point it to this Home Assistant"
+    },
+    "abort": {
+      "not_running": "The integration isn't running. See the error on its page",
+      "no_machine": "No machine connected. The integration's diagnostics show how far it got",
+      "unknown_model": "A machine connected, but its model ({model}) isn't supported yet",
+      "machine_added": "The machine is connected. If you added a DNS record for common.lgthinq.com, remove it now.",
+      "nothing_to_move": "There is nothing to take over. The machine has to be connected here and be in the LG ThinQ integration too",
+      "nothing_to_undo": "Nothing was taken over",
+      "moved": "Done. If you added a DNS record for common.lgthinq.com, remove it now. Once all your LG machines are moved, you can delete the LG ThinQ integration; after that, a takeover can't be undone here.",
+      "moved_back": "The LG ThinQ integration has its entities back.",
+      "failed": "That didn't work, and everything was put back: {error}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      },
+      "door": {
+        "name": "Door"
+      }
+    },
+    "event": {
+      "notification": {
+        "name": "Notification",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "washing_is_complete": "Washing is complete",
+              "error_during_washing": "Error during washing",
+              "drying_is_complete": "Drying is complete",
+              "drying_failed": "Drying failed"
+            }
+          }
+        }
+      },
+      "error": {
+        "name": "Error",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "temperature_sensor_error": "Temperature sensor",
+              "power_code_connection_error": "Power cord",
+              "high_power_supply_error": "Power supply",
+              "error": "Another error"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "current_state": {
+        "name": "Current status",
+        "state": {
+          "power_off": "Off",
+          "initial": "Ready",
+          "running": "Running",
+          "pause": "Paused",
+          "end": "Finished",
+          "error": "Error",
+          "reserved": "Delayed start",
+          "diagnosis": "Smart Diagnosis",
+          "cooling": "Cooling",
+          "wrinkle_care": "Wrinkle Care",
+          "detecting": "Detecting the load",
+          "detergent_amount": "Adding detergent",
+          "prewash": "Pre-wash",
+          "rinsing": "Rinsing",
+          "rinse_hold": "Rinse hold",
+          "spinning": "Spinning",
+          "drying": "Drying",
+          "refreshing": "Refreshing",
+          "frozen_prevent_initial": "Freeze protection ready",
+          "frozen_prevent_running": "Freeze protection running",
+          "frozen_prevent_pause": "Freeze protection paused"
+        }
+      },
+      "remain": {
+        "name": "Remaining time"
+      },
+      "total": {
+        "name": "Total time"
+      },
+      "course": {
+        "name": "Cycle",
+        "state": {
+          "tub_clean": "Tub Clean",
+          "bright_whites": "Bright Whites",
+          "allergiene": "Allergiene",
+          "sanitary": "Sanitary",
+          "bedding": "Bedding",
+          "heavy_duty": "Heavy Duty",
+          "normal": "Normal",
+          "sportswear": "Sportswear",
+          "perm_press": "Perm Press",
+          "delicates": "Delicates",
+          "towels": "Towels",
+          "speed_wash": "Speed Wash",
+          "rinse_spin": "Rinse+Spin",
+          "small_load": "Small Load",
+          "antibacterial": "Antibacterial",
+          "speed_dry": "Speed Dry",
+          "air_dry": "Air Dry",
+          "time_dry": "Time Dry",
+          "steam_fresh": "Steam Fresh",
+          "steam_sanitary": "Steam Sanitary",
+          "super_dry": "Super Dry"
+        }
+      }
+    }
+  },
+  "issues": {
+    "offline": {
+      "title": "The {machine} isn't connected",
+      "description": "The {machine} has not been connected to Home Assistant for an hour, so its finished alerts won't come. Check that it has power and Wi-Fi, and that the DNS name or the router rules that lead it to Home Assistant (ports {port} and {enroll_port}) are still there. If nothing helps, unplug it for a minute."
+    }
+  }
+}

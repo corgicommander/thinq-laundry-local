@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+addopts = "-p no:respx"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 125
+
+[tool.mypy]
+python_version = "3.14"
+ignore_missing_imports = true
+follow_imports = "silent"
+check_untyped_defs = true
