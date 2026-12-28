@@ -1,0 +1,5 @@
+# For the tests, with Python 3.14:
+#   pip install -r requirements_test.txt && pytest
+# It brings the Home Assistant version of the same number.
+pytest-homeassistant[bluetooth]==2026.12.3
+habluetooth==7.2.1

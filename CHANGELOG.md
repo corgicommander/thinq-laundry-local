@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Clearer README that says what is tested and what is not. The integration itself is unchanged.
+
 ## 0.1.0
 
 First public release.
